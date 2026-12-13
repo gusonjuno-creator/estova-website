@@ -1305,3 +1305,20 @@ transform: translateY(-10px);
     }
 
 }
+/* FORM STATUS MESSAGE */
+
+#formStatus {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #7FA0FF;
+}
+
+#formStatus:empty {
+    display: none;
+}
+
+.contact-form .primary-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}file:///data/user/0/com.foxdebug.acodefree/files/public/Estova/style.css
