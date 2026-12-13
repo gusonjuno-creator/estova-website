@@ -214,14 +214,18 @@
                     rows="6"
                     placeholder="What are you looking to build?"
                     required
+                    minlength="10"
+                    maxlength="2000"
                 ></textarea>
-
             </div>
 
 
             <button type="submit" class="primary-button">
                 Send Enquiry <span>↗</span>
             </button>
+          <input type="text" name="website" tabindex="-1" autocomplete="off"
+                   aria-hidden="true"
+                   style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
           <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
 
             <p class="form-note">
