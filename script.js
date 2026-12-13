@@ -102,19 +102,72 @@ document.querySelectorAll(
     revealObserver.observe(element);
 
 });
-// ESTOVA Contact Form Response
+// ESTOVA Contact Form -> Supabase
 
-const contactForm = document.getElementById("contactForm");
+(function () {
+  var ENDPOINT = "https://mwlsycfisqeelncifmmi.supabase.co/rest/v1/enquiries";
+  var KEY = "sb_publishable_xuc-aMiqCfz4yabdJH8iyQ_5HpEsTeB";
 
-if (contactForm) {
-    contactForm.addEventListener("submit", function(event) {
-        event.preventDefault();
+  var form = document.getElementById("contactForm");
+  if (!form) return;
 
-        const formStatus = document.getElementById("formStatus");
+  var status = document.getElementById("formStatus");
+  var button = form.querySelector("button[type='submit']");
+  var buttonHTML = button ? button.innerHTML : "";
 
-        formStatus.textContent =
-            "Your enquiry hasn't been sent yet. Our submission system is being set up. Please contact us directly at estova148@gmail.com.";
+  function setStatus(message) {
+    if (status) status.textContent = message;
+  }
 
-        formStatus.className = "form-status error";
-    });
-}
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    var trap = form.elements["website"];
+    if (trap && trap.value) {
+      form.reset();
+      setStatus("Thank you! We'll be in touch soon.");
+      return;
+    }
+
+    var payload = {
+      full_name: form.elements["fullName"].value.trim(),
+      email: form.elements["email"].value.trim(),
+      business_name: form.elements["businessName"].value.trim() || null,
+      service: form.elements["service"].value,
+      estimated_budget: form.elements["budget"].value || null,
+      project_message: form.elements["message"].value.trim()
+    };
+
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Sending...";
+    }
+    setStatus("");
+
+    try {
+      var res = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: {
+          "apikey": KEY,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok) {
+        form.reset();
+        setStatus("Thank you! Your enquiry has been sent. We'll be in touch soon.");
+      } else {
+        setStatus("Please check your details and try again, or email estova148@gmail.com.");
+      }
+    } catch (err) {
+      setStatus("Network problem. Please try again, or email estova148@gmail.com.");
+    }
+
+    if (button) {
+      button.disabled = false;
+      button.innerHTML = buttonHTML;
+    }
+  });
+})();
